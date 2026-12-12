@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/*
+ * KickOff Arena design tokens.
+ * Near-black surfaces, white type, a single electric-green accent.
+ * Status colours are reserved for state (success/warn/danger/info), never decoration.
+ */
+:root {
+  --bg: #08090a;
+  --surface: #0f1211;
+  --surface-2: #151917;
+  --surface-3: #1c211f;
+  --line: #222826;
+  --line-strong: #2e3633;
+  --text: #f3f6f4;
+  --text-2: #b4bdb8;
+  --text-3: #7d8782;
+  --accent: #2bf07f;
+  --accent-strong: #19d36a;
+  --accent-ink: #03140a;
+  --accent-soft: rgba(43, 240, 127, 0.1);
+  --danger: #ff5c5c;
+  --danger-soft: rgba(255, 92, 92, 0.12);
+  --warning: #f6b93b;
+  --warning-soft: rgba(246, 185, 59, 0.12);
+  --info: #5fb0ff;
+  --info-soft: rgba(95, 176, 255, 0.12);
+  --radius: 12px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+  --radius-card: var(--radius);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .label-caps {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* subtle pitch-line texture used on hero surfaces */
+  .pitch-lines {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43, 240, 127, 0); }
+  50% { box-shadow: 0 0 24px -6px rgba(43, 240, 127, 0.35); }
+}
+@keyframes bar-sweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Route change: the page body fades up. */
+.anim-page { animation: rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-rise { animation: rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-pop { animation: pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Children enter one after another. */
+.stagger > * { animation: rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger > *:nth-child(1) { animation-delay: 40ms; }
+.stagger > *:nth-child(2) { animation-delay: 100ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 220ms; }
+.stagger > *:nth-child(5) { animation-delay: 280ms; }
+.stagger > *:nth-child(6) { animation-delay: 340ms; }
+.stagger > *:nth-child(7) { animation-delay: 400ms; }
+.stagger > *:nth-child(n + 8) { animation-delay: 450ms; }
+
+/* Cards respond to the pointer. */
+.card { transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease; }
+.card-hover:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(43, 240, 127, 0.06);
+}
+.stat-accent { animation: glow-pulse 3.2s ease-in-out 1s infinite; }
+
+/* Thin accent line that sweeps under a stat when it loads. */
+.stat-bar { transform-origin: left; animation: bar-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
+
+/* Buttons: lift on hover, press on click, light sweep on primary. */
+.btn-fx {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 200ms ease;
+}
+.btn-fx:hover { transform: translateY(-1px); }
+.btn-fx:active { transform: translateY(0) scale(0.97); }
+.btn-shine:hover { box-shadow: 0 6px 22px -8px rgba(43, 240, 127, 0.55); }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.btn-shine:hover::after { transition: transform 650ms ease; transform: translateX(120%); }
+
+/* Live statuses: a ring pings out of the dot. */
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(3); opacity: 0; }
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ping-ring 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Tabs: the underline grows from the centre. */
+.tab-fx::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-active::after { transform: scaleX(1); }
+.tab-fx:hover:not(.tab-active)::after { transform: scaleX(0.35); opacity: 0.4; }
+
+/* Table rows and list items cascade in. */
+@keyframes row-in {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.row-in { animation: row-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Modals and dropdowns. */
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.modal-backdrop { animation: fade-in 200ms ease both; }
+.modal-panel { animation: modal-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dropdown-in { animation: dropdown-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both; transform-origin: top right; }
+
+/* Sidebar active marker slides in. */
+@keyframes indicator-in {
+  from { transform: translateY(-50%) scaleY(0); }
+  to { transform: translateY(-50%) scaleY(1); }
+}
+.nav-indicator { animation: indicator-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Notification bell rings when the unread count changes; the counter pops. */
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  30% { transform: rotate(-12deg); }
+  45% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  75% { transform: rotate(2deg); }
+}
+.bell-ring { transform-origin: 50% 10%; animation: bell-ring 900ms ease both; }
+@keyframes badge-pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.badge-pop { animation: badge-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Gentle float for empty-state icons and hero art. */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.float-y { animation: float-y 3.6s ease-in-out infinite; }
+
+/* Scroll reveal (public pages). */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hero: pitch grid drifts, a green glow breathes, headline text shimmers. */
+@keyframes grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 48px 48px, 48px 48px; }
+}
+.pitch-drift { animation: grid-drift 14s linear infinite; }
+@keyframes breathe {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.08); }
+}
+.glow-orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(43, 240, 127, 0.22), transparent 65%);
+  filter: blur(10px);
+  pointer-events: none;
+  animation: breathe 7s ease-in-out infinite;
+}
+@keyframes text-sheen {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.text-sheen {
+  background: linear-gradient(90deg, var(--accent) 0%, #d9ffe9 50%, var(--accent) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-sheen 5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .card-hover:hover, .btn-fx:hover { transform: none; }
+  .reveal { opacity: 1; transform: none; }
+  .text-sheen { color: var(--accent); background: none; }
+}
