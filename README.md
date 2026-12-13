@@ -2,8 +2,7 @@
 
 A separate Next.js app for the platform owner. It is kept apart from the [main site](https://github.com/ARGHYAHACKED/efootball_FRONTEND) so staff tooling isn't shipped to players. It talks to the same [backend API](https://github.com/ARGHYAHACKED/efootball_backend).
 
-> Exported from the KickOff Arena monorepo (`scripts/export-frontend.mjs <dir> superadmin`).
-> Shared enums and types live in [`shared/`](shared/) and are built automatically on install.
+> Shared enums and types live in [`shared/`](shared/) and are built automatically on install. The same folder exists in all three repos: when you change it, copy the change to the other two.
 
 ## What's inside
 
