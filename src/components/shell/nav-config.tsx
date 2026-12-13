@@ -1,5 +1,5 @@
 import {
-  Activity, BadgeIndianRupee, BarChart3, Bell, ClipboardCheck, CreditCard, FileClock, Flag, Gamepad2, Gavel, Gift, GitBranch,
+  Activity, BadgeIndianRupee, Bot, BarChart3, Bell, ClipboardCheck, CreditCard, FileClock, Flag, Gamepad2, Gavel, Gift, GitBranch,
   HeartPulse, Home, KeyRound, LayoutDashboard, ListChecks, MessagesSquare, Percent, ReceiptIndianRupee, Settings, Shield,
   ShieldCheck, Swords, Globe, LifeBuoy, PenSquare, Search, Trophy, Undo2, User, UserCog, Users, Wallet,
 } from "lucide-react";
@@ -27,6 +27,12 @@ export const SUPER_ADMIN_NAV: NavSection[] = [
       { href: "/super-admin/dashboard", label: "Platform Overview", icon: i(LayoutDashboard) },
       { href: "/super-admin/analytics", label: "Financial Analytics", icon: i(BadgeIndianRupee) },
       { href: "/super-admin/support", label: "Customer Support", icon: i(LifeBuoy) },
+    ],
+  },
+  {
+    title: "Platform hosts",
+    items: [
+      { href: "/super-admin/bot-users", label: "Bot Users", icon: i(Bot) },
     ],
   },
   {
