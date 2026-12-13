@@ -21,11 +21,12 @@ export interface PlatformSettings {
   eloKFactor: number;
   resultConfirmationHours: number;
   maxOpenRoomsPerUser: number;
+  roomOpenHours: number;
   supportEmail?: string;
   updatedAt?: string;
 }
 
-const EDITABLE = ["platformName", "paymentsEnabled", "registrationsEnabled", "tournamentApprovalRequired", "maintenanceMode", "maintenanceMessage", "eloKFactor", "resultConfirmationHours", "maxOpenRoomsPerUser", "supportEmail"] as const;
+const EDITABLE = ["platformName", "paymentsEnabled", "registrationsEnabled", "tournamentApprovalRequired", "maintenanceMode", "maintenanceMessage", "eloKFactor", "resultConfirmationHours", "maxOpenRoomsPerUser", "roomOpenHours", "supportEmail"] as const;
 
 function ToggleRow({ title, desc, checked, onChange }: { title: string; desc: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -55,11 +56,12 @@ export default function SettingsPage() {
     eloKFactor: intOk(f.eloKFactor, 8, 64) ? undefined : "Whole number 8–64",
     resultConfirmationHours: intOk(f.resultConfirmationHours, 1, 168) ? undefined : "Whole number 1–168",
     maxOpenRoomsPerUser: intOk(f.maxOpenRoomsPerUser, 1, 10) ? undefined : "Whole number 1–10",
+    roomOpenHours: intOk(f.roomOpenHours, 1, 48) ? undefined : "Whole number 1–48",
     supportEmail: f.supportEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.supportEmail) ? "Invalid email" : undefined,
   };
   const invalid = Object.values(errors).some(Boolean);
   const dirty = Object.keys(changes).length > 0;
-  const num = (k: "eloKFactor" | "resultConfirmationHours" | "maxOpenRoomsPerUser") => ({
+  const num = (k: "eloKFactor" | "resultConfirmationHours" | "maxOpenRoomsPerUser" | "roomOpenHours") => ({
     type: "number", value: Number.isNaN(f[k]) ? "" : f[k], onChange: (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.valueAsNumber }),
   });
 
@@ -93,7 +95,9 @@ export default function SettingsPage() {
             <Field label="ELO K-factor" error={errors.eloKFactor} hint="Rating swing per ranked match"><Input {...num("eloKFactor")} min={8} max={64} /></Field>
             <Field label="Confirm window (hours)" error={errors.resultConfirmationHours} hint="Before a result auto-confirms"><Input {...num("resultConfirmationHours")} min={1} max={168} /></Field>
             <Field label="Open rooms per user" error={errors.maxOpenRoomsPerUser}><Input {...num("maxOpenRoomsPerUser")} min={1} max={10} /></Field>
+            <Field label="Room open time (hours)" error={errors.roomOpenHours} hint="Rooms nobody joins close after this"><Input {...num("roomOpenHours")} min={1} max={48} /></Field>
           </div>
+          {s.data.integrations.email && !s.data.integrations.email.configured && <p className="mt-3 text-xs text-warning">Email is not set up on the server (EMAIL_HOST, EMAIL_USER, EMAIL_PASSWORD, EMAIL_FROM in Render), so &quot;someone joined your room&quot; emails are not sent yet. In-app notifications still work.</p>}
         </Card>
         <Card>
           <CardHeader title="Maintenance" />
