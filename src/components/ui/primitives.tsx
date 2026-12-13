@@ -160,7 +160,7 @@ const STATUS_TONE: Record<string, Tone> = {
   draft: "neutral", pending_approval: "warning", upcoming: "info", registration_open: "success", registration_closed: "warning", ongoing: "info",
   pending_payment: "warning", refunded: "neutral", created: "neutral", paid: "success", failed: "danger", partially_refunded: "warning",
   requested: "warning", approved: "info", processed: "success", active: "success", suspended: "warning", banned: "danger",
-  pending: "warning", actioned: "success", dismissed: "neutral",
+  pending: "warning", actioned: "success", dismissed: "neutral", answered: "info", resolved: "success", closed: "neutral",
 };
 
 const LIVE_STATUSES = new Set(["open", "in_progress", "ongoing", "registration_open", "awaiting_result", "pending_confirmation", "disputed", "pending_approval", "requested", "pending"]);
