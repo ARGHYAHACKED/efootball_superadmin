@@ -1,7 +1,7 @@
 import {
   Activity, BadgeIndianRupee, BarChart3, Bell, ClipboardCheck, CreditCard, FileClock, Flag, Gamepad2, Gavel, Gift, GitBranch,
   HeartPulse, Home, KeyRound, LayoutDashboard, ListChecks, MessagesSquare, Percent, ReceiptIndianRupee, Settings, Shield,
-  ShieldCheck, Swords, Globe, PenSquare, Trophy, Undo2, User, UserCog, Users, Wallet,
+  ShieldCheck, Swords, Globe, PenSquare, Search, Trophy, Undo2, User, UserCog, Users, Wallet,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import type { Role } from "@kickoff/shared";
@@ -32,6 +32,7 @@ export const SUPER_ADMIN_NAV: NavSection[] = [
     title: "Website",
     items: [
       { href: "/super-admin/traffic", label: "Visitors & Sources", icon: i(Globe) },
+      { href: "/super-admin/seo", label: "Google Search", icon: i(Search) },
       { href: "/super-admin/blog", label: "Blog", icon: i(PenSquare) },
     ],
   },
