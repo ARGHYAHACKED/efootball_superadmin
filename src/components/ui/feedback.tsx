@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { AlertTriangle, Inbox, RefreshCw, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Button, Skeleton, Textarea, Field } from "./primitives";
 import { errorMessage } from "@/lib/api";
 
@@ -79,9 +80,9 @@ export function Modal({ open, onClose, title, description, children, footer, siz
       document.body.style.overflow = prev;
     };
   }, [open, onClose]);
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+  if (!open || typeof document === "undefined") return null;
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
       <div className="modal-backdrop absolute inset-0 bg-black/70 backdrop-blur-[2px]" onClick={onClose} />
       <div
         ref={ref}
@@ -103,7 +104,8 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         {children && <div className="overflow-y-auto px-5 py-4">{children}</div>}
         {footer && <div className="flex justify-end gap-2 border-t border-line px-5 py-3">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
