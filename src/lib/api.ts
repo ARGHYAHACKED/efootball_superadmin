@@ -72,7 +72,8 @@ async function parseError(res: Response): Promise<ApiError> {
     /* non-JSON */
   }
   if (res.status === 429) message = "Too many requests. Please slow down and try again shortly.";
-  if (res.status >= 500 && !details) message = "Something went wrong on our side. Please try again.";
+  // 503 messages are written on purpose (e.g. "Google refused access…"), so show them.
+  if (res.status >= 500 && res.status !== 503 && !details) message = "Something went wrong on our side. Please try again.";
   return new ApiError(res.status, message, details);
 }
 
