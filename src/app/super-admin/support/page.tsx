@@ -2,11 +2,12 @@
 
 import clsx from "clsx";
 import { ArrowLeft, CheckCircle2, Inbox, LifeBuoy, Lock, Mail, MessageSquare, RotateCcw, Send, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { errorMessage, patch, post, qs } from "@/lib/api";
 import { ago, date } from "@/lib/format";
 import { useApi, useDebounced } from "@/lib/hooks";
+import { useSocketEvent } from "@/lib/socket";
 import { PageHeader, SearchInput, StatCard, Tabs } from "@/components/ui/data";
 import { EmptyState, ErrorState } from "@/components/ui/feedback";
 import { Avatar, Badge, Button, Card, Select, Skeleton, StatusBadge, Textarea } from "@/components/ui/primitives";
@@ -41,6 +42,21 @@ interface Ticket extends Omit<Row, "lastMessage"> {
   messages: { _id: string; body: string; staff: boolean; createdAt: string; author?: { username: string; avatarUrl?: string } }[];
 }
 
+/** Reload when the API says a request changed, and every 20 s while the tab is visible. */
+function useSupportLive(reload: () => unknown, ticketId?: string) {
+  const ref = useRef(reload);
+  ref.current = reload;
+  useSocketEvent<{ ticketId?: string }>("support:updated", (p) => {
+    if (!ticketId || p?.ticketId === ticketId) void ref.current();
+  });
+  useEffect(() => {
+    const tick = () => { if (document.visibilityState === "visible") void ref.current(); };
+    const timer = setInterval(tick, 20_000);
+    document.addEventListener("visibilitychange", tick);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", tick); };
+  }, []);
+}
+
 export default function SupportInboxPage() {
   const [status, setStatus] = useState<Status>("open");
   const [category, setCategory] = useState("");
@@ -48,6 +64,7 @@ export default function SupportInboxPage() {
   const q = useDebounced(search, 300);
   const list = useApi<ListRes>(`/support/admin/tickets${qs({ status, category: category || undefined, search: q.trim() || undefined, limit: 50 })}`);
   const [selected, setSelected] = useState<string | null>(null);
+  useSupportLive(list.reload);
   const counts = list.data?.counts;
 
   return (
@@ -135,6 +152,7 @@ export default function SupportInboxPage() {
 
 function Conversation({ id, onBack, onChanged }: { id: string; onBack: () => void; onChanged: () => void }) {
   const t = useApi<Ticket>(`/support/admin/tickets/${id}`);
+  useSupportLive(t.reload, id);
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
   const [after, setAfter] = useState<"answered" | "resolved">("answered");
